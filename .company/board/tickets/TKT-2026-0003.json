@@ -1,0 +1,25 @@
+{
+  "ticket_id": "TKT-2026-0003",
+  "title": "Approve AI Voiceover Disclosure & Privacy Policy Baseline (VN 134/2025)",
+  "description": "",
+  "from_dept": "06-mkt",
+  "to_dept": "08-legal",
+  "priority": "P0",
+  "status": "NEEDS_HUMAN_APPROVAL",
+  "autonomy_required": "L3",
+  "context_refs": [],
+  "acceptance_criteria": [
+    "Compliant with Vietnam Law on AI 134/2025/QH15 & YouTube synthetic media policy",
+    "Human CEO final sign-off recorded"
+  ],
+  "compliance_gates": [
+    "08-legal"
+  ],
+  "budget_cap_usd": 1,
+  "handoff_hops": 0,
+  "veto_reason": null,
+  "deliverables": [],
+  "comments": [],
+  "created_at": "2026-12-02T16:26:18.941Z",
+  "updated_at": "2026-12-02T16:26:18.941Z"
+}

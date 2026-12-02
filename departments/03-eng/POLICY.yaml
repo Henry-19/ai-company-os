@@ -1,0 +1,30 @@
+department_id: "03-eng"
+name: "Engineering & R&D"
+tier: "core"
+enabled: true
+autonomy_level: "L2"
+has_veto_authority: false
+model_tier: "tier_3_reasoning"
+daily_budget_cap_usd: 3.5
+max_handoff_hops: 3
+max_retry_loops: 3
+allowed_tools:
+  - "code_read_write"
+  - "git_branch_commit"
+  - "local_build_test"
+  - "rust_cli"
+mapped_skills:
+  - "system-architect-finops"
+  - "database-schema-architect"
+  - "backend-contract-engineer"
+  - "rust-systems-architect"
+  - "hotspot-rust-ffi-optimizer"
+  - "deterministic-codebase-graph-navigator"
+  - "distributed-assessment-rls-architect"
+trusted_learning_sources:
+  - "https://owasp.org/www-project-top-ten/"
+  - "https://developers.cloudflare.com/workers/"
+  - "https://doc.rust-lang.org/"
+human_approval_required_for:
+  - "L3 external publish, deploy, spend, or legal commitment"
+  - "Any modification to POLICY.yaml"

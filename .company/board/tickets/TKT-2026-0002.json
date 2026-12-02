@@ -1,0 +1,25 @@
+{
+  "ticket_id": "TKT-2026-0002",
+  "title": "Plan 30-Day YouTube Long-Form + Shorts Launch Series",
+  "description": "",
+  "from_dept": "ceo",
+  "to_dept": "06-mkt",
+  "priority": "P1",
+  "status": "OPEN",
+  "autonomy_required": "L1",
+  "context_refs": [],
+  "acceptance_criteria": [
+    "4 long-form + 12 shorts mapped",
+    "Royalty-free asset & AI synthetic disclosure verified"
+  ],
+  "compliance_gates": [
+    "08-legal"
+  ],
+  "budget_cap_usd": 1,
+  "handoff_hops": 0,
+  "veto_reason": null,
+  "deliverables": [],
+  "comments": [],
+  "created_at": "2026-12-02T16:26:18.875Z",
+  "updated_at": "2026-12-02T16:26:18.875Z"
+}

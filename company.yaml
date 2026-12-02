@@ -1,0 +1,53 @@
+company:
+  name: "Solo Founder AI Studio"
+  owner: "Henry"
+  mode: "solo_founder_fullstack_media"
+  focus_tracks:
+    - "web_and_mobile_apps"
+    - "youtube_and_social_media"
+    - "continuous_learning_and_rnd"
+  jurisdictions:
+    - "Vietnam (Law on AI 134/2025/QH15, PDPL, Law on Digital Tech Industry 71/2025/QH15)"
+    - "European Union (EU AI Act 2024/1689, GDPR - extraterritorial readiness)"
+    - "Global Platform Policies (YouTube, TikTok, Apple App Store, Google Play)"
+
+finops:
+  daily_budget_usd: 15.00
+  monthly_budget_usd: 300.00
+  warning_threshold_pct: 75
+  hard_stop_threshold_pct: 100
+  model_tiers:
+    tier_1_fast:
+      purpose: "Triage, formatting, schema validation, daily digest"
+      examples: ["gemini-flash-lite", "gemini-flash"]
+    tier_2_balanced:
+      purpose: "Standard coding, content drafting, UI tokens, QA scripting"
+      examples: ["gemini-flash", "standard-coder"]
+    tier_3_reasoning:
+      purpose: "Architecture, AppSec audit, Legal Veto, Executive arbitration"
+      examples: ["gemini-pro", "reasoning-model"]
+
+guardrails:
+  max_handoff_hops: 3
+  max_retry_loops: 3
+  require_human_approval_for:
+    - "production_deployment"
+    - "public_social_publishing"
+    - "financial_spend_over_usd_5"
+    - "legal_or_privacy_policy_publication"
+    - "policy_yaml_modification"
+    - "bulk_external_messaging"
+
+departments:
+  01-exec:    { enabled: true, tier: "core",       autonomy: "L2", daily_cap_usd: 1.50 }
+  02-product: { enabled: true, tier: "core",       autonomy: "L1", daily_cap_usd: 1.00 }
+  03-eng:     { enabled: true, tier: "core",       autonomy: "L2", daily_cap_usd: 3.50 }
+  04-qa-sec:  { enabled: true, tier: "core",       autonomy: "L4", daily_cap_usd: 1.50 }
+  05-design:  { enabled: true, tier: "growth",     autonomy: "L1", daily_cap_usd: 1.00 }
+  06-mkt:     { enabled: true, tier: "growth",     autonomy: "L1", daily_cap_usd: 1.50 }
+  07-sales:   { enabled: true, tier: "growth",     autonomy: "L1", daily_cap_usd: 0.75 }
+  08-legal:   { enabled: true, tier: "governance", autonomy: "L4", daily_cap_usd: 1.00 }
+  09-finance: { enabled: true, tier: "governance", autonomy: "L4", daily_cap_usd: 0.75 }
+  10-hr-km:   { enabled: true, tier: "governance", autonomy: "L2", daily_cap_usd: 0.75 }
+  11-data:    { enabled: true, tier: "governance", autonomy: "L1", daily_cap_usd: 0.75 }
+  12-it-ops:  { enabled: true, tier: "governance", autonomy: "L3", daily_cap_usd: 1.00 }

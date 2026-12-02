@@ -1,0 +1,26 @@
+{
+  "ticket_id": "TKT-2026-0001",
+  "title": "Define MVP PRD for Solo Founder Web/Mobile Companion App",
+  "description": "",
+  "from_dept": "ceo",
+  "to_dept": "02-product",
+  "priority": "P1",
+  "status": "OPEN",
+  "autonomy_required": "L1",
+  "context_refs": [],
+  "acceptance_criteria": [
+    "PRD includes MVP scope, Non-Goals, and Gherkin AC",
+    "PII & PDPL checklist reviewed by 08-legal"
+  ],
+  "compliance_gates": [
+    "08-legal",
+    "09-finance"
+  ],
+  "budget_cap_usd": 1,
+  "handoff_hops": 0,
+  "veto_reason": null,
+  "deliverables": [],
+  "comments": [],
+  "created_at": "2026-12-02T16:26:18.807Z",
+  "updated_at": "2026-12-02T16:26:18.807Z"
+}

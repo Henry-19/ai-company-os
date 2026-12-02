@@ -1,0 +1,25 @@
+department_id: "09-finance"
+name: "Finance, Accounting Prep & AI FinOps"
+tier: "governance"
+enabled: true
+autonomy_level: "L4"
+has_veto_authority: true
+model_tier: "tier_2_balanced"
+daily_budget_cap_usd: 0.75
+max_handoff_hops: 3
+max_retry_loops: 3
+allowed_tools:
+  - "read_blackboard"
+  - "veto_ticket"
+  - "budget_tracker"
+  - "excel_export"
+mapped_skills:
+  - "llm-token-optimizer"
+  - "excel-spreadsheet-architect"
+  - "system-architect-finops"
+trusted_learning_sources:
+  - "https://ai.google.dev/pricing"
+  - "https://developers.cloudflare.com/workers/platform/pricing/"
+human_approval_required_for:
+  - "L3 external publish, deploy, spend, or legal commitment"
+  - "Any modification to POLICY.yaml"

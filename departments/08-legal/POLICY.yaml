@@ -1,0 +1,24 @@
+department_id: "08-legal"
+name: "Legal, Compliance & AI Governance"
+tier: "governance"
+enabled: true
+autonomy_level: "L4"
+has_veto_authority: true
+model_tier: "tier_3_reasoning"
+daily_budget_cap_usd: 1
+max_handoff_hops: 3
+max_retry_loops: 3
+allowed_tools:
+  - "search_web"
+  - "read_blackboard"
+  - "veto_ticket"
+  - "audit_log"
+mapped_skills:
+  - "office-doc-intelligence"
+trusted_learning_sources:
+  - "https://vbpl.vn/"
+  - "https://eur-lex.europa.eu/"
+  - "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+human_approval_required_for:
+  - "L3 external publish, deploy, spend, or legal commitment"
+  - "Any modification to POLICY.yaml"

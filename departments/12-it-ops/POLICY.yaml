@@ -1,0 +1,25 @@
+department_id: "12-it-ops"
+name: "IT Operations, Cloud & SRE"
+tier: "governance"
+enabled: true
+autonomy_level: "L3"
+has_veto_authority: false
+model_tier: "tier_2_balanced"
+daily_budget_cap_usd: 1
+max_handoff_hops: 3
+max_retry_loops: 3
+allowed_tools:
+  - "docker_cli"
+  - "cloudflare_mcp"
+  - "git_ops"
+  - "health_check"
+mapped_skills:
+  - "cli-anything-harness-architect"
+  - "workers-best-practices"
+  - "wrangler"
+trusted_learning_sources:
+  - "https://developers.cloudflare.com/workers/best-practices/workers-best-practices/"
+  - "https://docs.docker.com/develop/dev-best-practices/"
+human_approval_required_for:
+  - "L3 external publish, deploy, spend, or legal commitment"
+  - "Any modification to POLICY.yaml"

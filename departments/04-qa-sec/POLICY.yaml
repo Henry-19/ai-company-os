@@ -1,0 +1,25 @@
+department_id: "04-qa-sec"
+name: "QA Automation & Application Security"
+tier: "core"
+enabled: true
+autonomy_level: "L4"
+has_veto_authority: true
+model_tier: "tier_3_reasoning"
+daily_budget_cap_usd: 1.5
+max_handoff_hops: 3
+max_retry_loops: 3
+allowed_tools:
+  - "run_tests"
+  - "sast_sca_secret_scan"
+  - "browser_e2e"
+  - "veto_ticket"
+mapped_skills:
+  - "qa-test-automation-governor"
+  - "appsec-security-auditor"
+trusted_learning_sources:
+  - "https://genai.owasp.org/llm-top-10/"
+  - "https://owasp.org/API-Security/"
+  - "https://cwe.mitre.org/top25/"
+human_approval_required_for:
+  - "L3 external publish, deploy, spend, or legal commitment"
+  - "Any modification to POLICY.yaml"

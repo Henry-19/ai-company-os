@@ -1,0 +1,66 @@
+org_chart:
+  human_final_arbiter: "Human CEO (Founder)"
+  executive_coordinator: "01-exec"
+
+  veto_authorities:
+    - dept: "08-legal"
+      scope: "Legal violations, unverified copyright/IP, PII leakage, missing AI disclosure"
+      overrideable_by_agent: false
+    - dept: "04-qa-sec"
+      scope: "Critical CVEs, failing E2E/unit tests, console/network errors, secret leaks"
+      overrideable_by_agent: false
+    - dept: "09-finance"
+      scope: "Budget cap breach, unauthorized paid API/cloud spend"
+      overrideable_by_agent: false
+
+  direct_chat_aliases:
+    "@exec":    "01-exec"
+    "@ceo":     "01-exec"
+    "@product": "02-product"
+    "@pm":      "02-product"
+    "@eng":     "03-eng"
+    "@dev":     "03-eng"
+    "@qa":      "04-qa-sec"
+    "@sec":     "04-qa-sec"
+    "@qa-sec":  "04-qa-sec"
+    "@design":  "05-design"
+    "@ux":      "05-design"
+    "@mkt":     "06-mkt"
+    "@media":   "06-mkt"
+    "@ytb":     "06-mkt"
+    "@sales":   "07-sales"
+    "@crm":     "07-sales"
+    "@legal":   "08-legal"
+    "@law":     "08-legal"
+    "@finance": "09-finance"
+    "@fin":     "09-finance"
+    "@hr":      "10-hr-km"
+    "@km":      "10-hr-km"
+    "@hr-km":   "10-hr-km"
+    "@data":    "11-data"
+    "@bi":      "11-data"
+    "@ops":     "12-it-ops"
+    "@sre":     "12-it-ops"
+    "@it-ops":  "12-it-ops"
+
+  workflows:
+    web_mobile_app_launch:
+      name: "Web / Mobile App End-to-End Delivery"
+      stages:
+        - { stage: "1-Scope",      owner: "02-product", consult: ["11-data", "08-legal"] }
+        - { stage: "2-Design",     owner: "05-design",  consult: ["02-product"] }
+        - { stage: "3-Build",      owner: "03-eng",     consult: ["05-design", "09-finance"] }
+        - { stage: "4-Verify",     owner: "04-qa-sec",  consult: ["08-legal"] }
+        - { stage: "5-Deploy",     owner: "12-it-ops",  approval: "HUMAN_CEO" }
+        - { stage: "6-GoToMarket", owner: "06-mkt",     consult: ["07-sales", "08-legal"] }
+        - { stage: "7-Learn",      owner: "10-hr-km",   consult: ["11-data", "09-finance"] }
+
+    youtube_social_production:
+      name: "YouTube & Social Media Content Pipeline"
+      stages:
+        - { stage: "1-Trend-Strategy", owner: "06-mkt",    consult: ["11-data"] }
+        - { stage: "2-Script-Assets",  owner: "06-mkt",    consult: ["05-design"] }
+        - { stage: "3-IP-Disclosure",  owner: "08-legal",  gate: "VETO" }
+        - { stage: "4-Monetization",   owner: "09-finance", consult: ["07-sales"] }
+        - { stage: "5-Publish",        owner: "06-mkt",    approval: "HUMAN_CEO" }
+        - { stage: "6-Analytics",      owner: "11-data",   handoff_to: "10-hr-km" }

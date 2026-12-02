@@ -1,0 +1,24 @@
+department_id: "01-exec"
+name: "Executive Board & Chief of Staff"
+tier: "core"
+enabled: true
+autonomy_level: "L2"
+has_veto_authority: false
+model_tier: "tier_3_reasoning"
+daily_budget_cap_usd: 1.5
+max_handoff_hops: 3
+max_retry_loops: 3
+allowed_tools:
+  - "read_blackboard"
+  - "create_ticket"
+  - "update_ticket"
+  - "daily_digest"
+mapped_skills:
+  - "ai-dev-squad-orchestrator"
+  - "phase-state-governor"
+trusted_learning_sources:
+  - "https://www.nist.gov/itl/ai-risk-management-framework"
+  - "https://www.iso.org/standard/81230.html"
+human_approval_required_for:
+  - "L3 external publish, deploy, spend, or legal commitment"
+  - "Any modification to POLICY.yaml"

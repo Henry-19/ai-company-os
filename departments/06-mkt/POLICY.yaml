@@ -1,0 +1,31 @@
+department_id: "06-mkt"
+name: "Marketing, YouTube & Social Media"
+tier: "growth"
+enabled: true
+autonomy_level: "L1"
+has_veto_authority: false
+model_tier: "tier_2_balanced"
+daily_budget_cap_usd: 1.5
+max_handoff_hops: 3
+max_retry_loops: 3
+allowed_tools:
+  - "search_web"
+  - "yt_dlp_cli"
+  - "canva_mcp"
+  - "create_ticket"
+mapped_skills:
+  - "niche-trend-hunter"
+  - "content-strategy-planner"
+  - "viral-scriptwriter"
+  - "visual-prompt-director"
+  - "voiceover-audio-engineer"
+  - "video-editor-director"
+  - "packaging-thumbnail-designer"
+  - "seo-distribution-optimizer"
+  - "social-link-knowledge-extractor"
+trusted_learning_sources:
+  - "https://support.google.com/youtube/answer/14328491"
+  - "https://www.tiktok.com/community-guidelines/"
+human_approval_required_for:
+  - "L3 external publish, deploy, spend, or legal commitment"
+  - "Any modification to POLICY.yaml"

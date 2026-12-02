@@ -1,0 +1,24 @@
+department_id: "05-design"
+name: "UI/UX Design & Brand Studio"
+tier: "growth"
+enabled: true
+autonomy_level: "L1"
+has_veto_authority: false
+model_tier: "tier_2_balanced"
+daily_budget_cap_usd: 1
+max_handoff_hops: 3
+max_retry_loops: 3
+allowed_tools:
+  - "figma_mcp"
+  - "canva_mcp"
+  - "read_blackboard"
+  - "create_ticket"
+mapped_skills:
+  - "ui-ux-design-engineer"
+  - "presentation-diagram-architect"
+  - "character-continuity-bible"
+trusted_learning_sources:
+  - "https://www.w3.org/WAI/standards-guidelines/wcag/"
+human_approval_required_for:
+  - "L3 external publish, deploy, spend, or legal commitment"
+  - "Any modification to POLICY.yaml"

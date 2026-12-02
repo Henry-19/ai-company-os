@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Company OS — Virtual Office</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <h1 id="company-name">Solo Founder AI Studio</h1>
+        <p id="company-mode" class="muted">12-Department Autonomous Virtual Office</p>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric-pill">
+        <span class="label">Active Depts</span>
+        <strong id="stat-depts">12 / 12</strong>
+      </div>
+      <div class="metric-pill">
+        <span class="label">Open Tickets</span>
+        <strong id="stat-tickets">0</strong>
+      </div>
+      <div class="metric-pill alert" id="hitl-pill">
+        <span class="label">HITL / Veto</span>
+        <strong id="stat-hitl">0</strong>
+      </div>
+      <div class="metric-pill">
+        <span class="label">Daily Cap</span>
+        <strong id="stat-budget">$0 / $15</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left Sidebar: 12-Department Virtual Office Directory -->
+    <aside class="sidebar">
+      <div class="section-head">
+        <h2>Departments</h2>
+        <span class="badge">Click to inspect or chat</span>
+      </div>
+      <div id="dept-groups"></div>
+    </aside>
+
+    <!-- Center Workspace: Selected Department Detail + Direct Chat/Dispatch -->
+    <section class="workspace">
+      <div class="dept-header" id="dept-header">
+        <div>
+          <div class="dept-title-row">
+            <h2 id="active-dept-title">Select a Department</h2>
+            <span id="active-dept-autonomy" class="badge">L1</span>
+            <span id="active-dept-veto" class="badge veto hidden">L4 VETO</span>
+          </div>
+          <p id="active-dept-meta" class="muted"></p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="active-dept-toggle" checked />
+          <span id="active-dept-toggle-label">Active</span>
+        </label>
+      </div>
+
+      <!-- Direct Chat / Dispatch Box -->
+      <div class="card dispatch-card">
+        <div class="card-head">
+          <h3>Direct Department Channel (<code id="chat-alias">@exec</code>)</h3>
+          <button class="btn-ghost" id="copy-prompt-btn" title="Copy ready-to-paste Antigravity prompt">Copy Agent Prompt</button>
+        </div>
+        <form id="dispatch-form" class="dispatch-form">
+          <div class="form-row">
+            <select id="dispatch-mode">
+              <option value="task">@dept task (Create Blackboard Ticket)</option>
+              <option value="ask">@dept ask (Advisory Consultation)</option>
+            </select>
+            <select id="dispatch-priority">
+              <option value="P1">P1 — High</option>
+              <option value="P0">P0 — Critical</option>
+              <option value="P2">P2 — Normal</option>
+            </select>
+          </div>
+          <input type="text" id="dispatch-title" placeholder="Task or question for this department..." required />
+          <textarea id="dispatch-desc" rows="2" placeholder="Optional acceptance criteria or context refs..."></textarea>
+          <div class="form-actions">
+            <span class="muted small" id="dispatch-hint">Writes directly to .company/board/tickets/</span>
+            <button type="submit" class="btn-primary">Dispatch to Department</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Department Blueprint Tabs -->
+      <div class="card docs-card">
+        <div class="tabs" id="doc-tabs">
+          <button class="tab active" data-tab="charter">Charter</button>
+          <button class="tab" data-tab="sop">SOP</button>
+          <button class="tab" data-tab="policy">Policy (YAML)</button>
+          <button class="tab" data-tab="knowledge">Senior Knowledge</button>
+          <button class="tab" data-tab="lessons">Lessons Learned</button>
+          <button class="tab" data-tab="legal">Legal Matrix</button>
+        </div>
+        <pre id="doc-viewer" class="doc-viewer"></pre>
+        <form id="lesson-form" class="lesson-form hidden">
+          <h4>Log Senior Post-Mortem Lesson</h4>
+          <input type="text" id="lesson-title" placeholder="Incident / Correction title" required />
+          <input type="text" id="lesson-root" placeholder="Root cause" required />
+          <input type="text" id="lesson-rule" placeholder="Concrete prevention rule for future runs" required />
+          <button type="submit" class="btn-primary">Save to LESSONS.md</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Right Panel: Shared Blackboard & HITL Approval Queue -->
+    <aside class="board-panel">
+      <div class="section-head">
+        <h2>Shared Blackboard</h2>
+        <select id="ticket-filter" class="mini-select">
+          <option value="ALL">All Tickets</option>
+          <option value="HITL">Needs Approval / Veto</option>
+          <option value="OPEN">Open / In Progress</option>
+          <option value="DONE">Done</option>
+        </select>
+      </div>
+      <div id="ticket-list" class="ticket-list"></div>
+
+      <div class="section-head" style="margin-top: 18px;">
+        <h2>Audit Trail</h2>
+      </div>
+      <div id="audit-list" class="audit-list"></div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

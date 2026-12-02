@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Company OS Structured Handoff Ticket",
+  "type": "object",
+  "required": [
+    "ticket_id",
+    "title",
+    "from_dept",
+    "to_dept",
+    "priority",
+    "status",
+    "created_at",
+    "acceptance_criteria"
+  ],
+  "properties": {
+    "ticket_id": {
+      "type": "string",
+      "pattern": "^TKT-[0-9]{4}-[0-9]{4}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 140
+    },
+    "description": {
+      "type": "string"
+    },
+    "from_dept": {
+      "type": "string",
+      "enum": [
+        "ceo",
+        "01-exec",
+        "02-product",
+        "03-eng",
+        "04-qa-sec",
+        "05-design",
+        "06-mkt",
+        "07-sales",
+        "08-legal",
+        "09-finance",
+        "10-hr-km",
+        "11-data",
+        "12-it-ops"
+      ]
+    },
+    "to_dept": {
+      "type": "string",
+      "enum": [
+        "01-exec",
+        "02-product",
+        "03-eng",
+        "04-qa-sec",
+        "05-design",
+        "06-mkt",
+        "07-sales",
+        "08-legal",
+        "09-finance",
+        "10-hr-km",
+        "11-data",
+        "12-it-ops"
+      ]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3"]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "OPEN",
+        "IN_PROGRESS",
+        "BLOCKED",
+        "VETOED",
+        "NEEDS_HUMAN_APPROVAL",
+        "DONE"
+      ]
+    },
+    "autonomy_required": {
+      "type": "string",
+      "enum": ["L0", "L1", "L2", "L3", "L4"],
+      "default": "L1"
+    },
+    "context_refs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "compliance_gates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["04-qa-sec", "08-legal", "09-finance"]
+      },
+      "default": []
+    },
+    "budget_cap_usd": {
+      "type": "number",
+      "minimum": 0,
+      "default": 1.0
+    },
+    "handoff_hops": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "default": 0
+    },
+    "veto_reason": {
+      "type": ["string", "null"],
+      "default": null
+    },
+    "deliverables": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "comments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["author", "timestamp", "message"],
+        "properties": {
+          "author": { "type": "string" },
+          "timestamp": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      },
+      "default": []
+    },
+    "created_at": { "type": "string" },
+    "updated_at": { "type": "string" }
+  }
+}
