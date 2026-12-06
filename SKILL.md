@@ -1,6 +1,10 @@
 ---
 name: ai-company-os
-description: Autonomous 12-department AI Agent Company Operating System for solo founders and teams building web apps, mobile apps, and YouTube/social media channels. Enforces structured inter-department handoffs, direct-to-department chat (@exec, @product, @eng, @qa-sec, @design, @mkt, @sales, @legal, @finance, @hr-km, @data, @it-ops), Human-in-the-Loop (HITL) authority gates, Senior 4-tier self-learning, FinOps token routing, and Vietnam/EU AI legal compliance (VN Law 134/2025/QH15, PDPL, EU AI Act, ISO/IEC 42001).
+description: >-
+  Coordinates work as a 12-department AI-agent company: routes tasks to virtual
+  departments via ticket envelopes, enforces Human-in-the-Loop veto gates, and
+  ships a local web dashboard. Use when operating multi-agent work through
+  @<department> mentions or running a cross-department initiative.
 ---
 
 # AI Company OS — 12-Department Autonomous Agent Organization
@@ -24,7 +28,7 @@ Use this skill whenever the user wants to operate their work as a structured **A
 ## 3. Standard Execution Procedure
 
 ### Mode A: Direct Department Invocation (`@<dept> ask` or `@<dept> task`)
-1. Resolve `<dept>` against `org-chart.yaml` (see `protocols/DIRECT_CHAT_ROUTER.md`).
+1. Resolve `<dept>` against `org-chart.yaml` (see `protocols/DIRECT_CHAT_ROUTER.md`). See `protocols/*` and `departments/*` (one level deep from this file).
 2. Load ONLY:
    - `departments/<dept>/CHARTER.md`
    - `departments/<dept>/POLICY.yaml`
@@ -64,3 +68,22 @@ Then open `http://localhost:4173` to inspect all 12 departments, toggle departme
 - 12 Departments: `departments/01-exec/` through `departments/12-it-ops/`
 - CLI helper: `scripts/company-cli.mjs`
 - Local Web Dashboard: `dashboard/server.mjs`
+- Exit Checklist: `checklists/initiative-exit-criteria.md`
+
+## Common Rationalizations
+
+| Excuse | Rebuttal |
+| :--- | :--- |
+| "It's a quick task, skip the ticket envelope." | Unstructured chat loops cause context drift. Write the ticket in `.company/board/tickets/`. |
+| "CEO already implied approval, skip HITL." | `L3` external actions require explicit Human CEO approval without exception. |
+| "`01-exec` can override the legal/QA veto." | `L4` vetoes from `08-legal`, `04-qa-sec`, and `09-finance` are non-overridable. |
+
+## Red Flags
+
+- Cross-department work happening without a ticket file in `.company/board/tickets/`.
+- `L3` external deployment or publishing executed without `NEEDS_HUMAN_APPROVAL` sign-off.
+- Agents editing `POLICY.yaml` or autonomy levels directly.
+
+## Verification
+
+- [ ] Verify every item in `checklists/initiative-exit-criteria.md` with ticket/log evidence.

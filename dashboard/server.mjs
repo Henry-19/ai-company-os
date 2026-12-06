@@ -149,11 +149,16 @@ const server = http.createServer(async (req, res) => {
       const legalMatrix = fs.existsSync(path.join(ROOT, "protocols", "LEGAL_COMPLIANCE_MATRIX.md"))
         ? fs.readFileSync(path.join(ROOT, "protocols", "LEGAL_COMPLIANCE_MATRIX.md"), "utf8")
         : "";
+      const companyYaml = fs.existsSync(path.join(ROOT, "company.yaml"))
+        ? fs.readFileSync(path.join(ROOT, "company.yaml"), "utf8")
+        : "";
+      const nameMatch = companyYaml.match(/^\s*name:\s*["']?([^"'\r\n]+)["']?/m);
+      const budgetMatch = companyYaml.match(/^\s*daily_budget_usd:\s*([0-9.]+)/m);
       return sendJson(res, 200, {
         company: {
-          name: "Solo Founder AI Studio",
+          name: nameMatch ? nameMatch[1].trim() : "Solo Founder AI Studio",
           mode: "Web + Mobile App + YouTube/Social",
-          daily_budget_usd: 15.0,
+          daily_budget_usd: budgetMatch ? Number(budgetMatch[1]) : 15.0,
           allocated_cap_usd: Number(totalDailyCap.toFixed(2))
         },
         departments,

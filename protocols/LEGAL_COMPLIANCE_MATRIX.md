@@ -7,7 +7,7 @@
 | Law / Regulation | Status | Mandatory Operational Controls in AI Company OS |
 | :--- | :--- | :--- |
 | **Law on Artificial Intelligence (Law No. 134/2025/QH15)** | Effective March 1, 2026 | 1. Classify every AI feature by risk tier (low/medium/high).<br>2. Disclose AI interaction/synthetic media clearly.<br>3. Enforce **Human Final Arbiter** (`L3` HITL Gate) for high-impact decisions. |
-| **Law on Personal Data Protection (PDPL)** | Active | 1. Scrub/mask PII before logging or sending to third-party LLM prompts.<br>2. Maintain DPIA (Data Protection Impact Assessment) and TIA (Transfer Impact Assessment) for cross-border API transfers.<br>3. Implement user consent, opt-out, and right-to-erasure endpoints in all apps. |
+| **Personal Data Protection (Decree 13/2023/ND-CP & PDPL)** | Active (verify current statutory updates) | 1. Scrub/mask PII before logging or sending to third-party LLM prompts.<br>2. Maintain DPIA (Data Protection Impact Assessment) and TIA (Transfer Impact Assessment) for cross-border API transfers.<br>3. Implement user consent, opt-out, and right-to-erasure endpoints in all apps. |
 | **Law on Digital Technology Industry (Law No. 71/2025/QH15)** | Active | Maintain algorithmic transparency, audit trails, and digital asset provenance records. |
 | **Intellectual Property Law & E-Transactions Law** | Active | Verify OSS licenses (flag GPL/AGPL contamination); verify stock/music/font commercial licenses for YouTube/TikTok; require human legal representative signature on contracts/invoices. |
 
